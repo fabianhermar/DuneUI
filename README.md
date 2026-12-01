@@ -19,7 +19,7 @@
     <a href="https://duneui.dev/components"><img src="https://img.shields.io/badge/Components-600%20Specs-161412?style=for-the-badge" alt="600 Components" /></a>
     <a href="https://duneui.dev/icons"><img src="https://img.shields.io/badge/SVG%20Icons-606%20Glyphs-161412?style=for-the-badge" alt="606 SVG Icons" /></a>
     <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind%20CSS-v4-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS v4" /></a>
-    <a href="https://github.com/FabianHermar/DuneUI/actions/workflows/playwright.yml"><img src="https://img.shields.io/github/actions/workflow/status/FabianHermar/DuneUI/playwright.yml?branch=main&label=Playwright%20E2E&style=for-the-badge" alt="Playwright E2E Status" /></a>
+    <a href="https://github.com/FabianHermar/DuneUI/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/FabianHermar/DuneUI/ci.yml?branch=main&label=CI%20%26%20Quality%20Gate&style=for-the-badge" alt="CI & Quality Gate Status" /></a>
   </p>
 
   <p>

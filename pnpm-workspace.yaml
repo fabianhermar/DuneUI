@@ -19,7 +19,8 @@ minimumReleaseAgeExclude:
   - playwright@1.65.2
   - tailwind-merge@3.7.3
 overrides:
-  "tar@<=7.5.20": ">=7.5.21"
+  "tar@<8.0.0": ">=8.0.0"
+  "cross-spawn@>=7.0.0 <7.1.0": ">=7.1.0"
   "path-to-regexp@>=4.0.0 <6.3.0": ">=6.3.0"
   "brace-expansion@>=3.0.0 <5.0.12": ">=5.0.12"
   "minimatch@>=7.0.0 <11.0.1": ">=11.0.1"
