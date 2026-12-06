@@ -1,24 +1,44 @@
-<div data-pp-5 class="relative mx-auto w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200/90 dark:border-white/15 bg-gradient-to-br from-slate-200 via-zinc-100 to-slate-300 dark:from-[#0C0D10] dark:via-[#1B1D23] dark:to-[#08090C] p-6 text-slate-900 dark:text-white shadow-2xl sm:p-11">
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+  <filter id="lg-filter" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22420%22%20height%3D%22280%22%20viewBox%3D%220%200%20420%20280%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22Y%22%20x1%3D%220%22%20x2%3D%220%22%20y1%3D%223%25%22%20y2%3D%2297%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230F0%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23000%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22X%22%20x1%3D%222%25%22%20x2%3D%2298%25%22%20y1%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23F00%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23000%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22420%22%20height%3D%22280%22%20fill%3D%22%23808080%22%2F%3E%3Cg%20filter%3D%22blur(2px)%22%3E%3Crect%20width%3D%22420%22%20height%3D%22280%22%20fill%3D%22%23000080%22%2F%3E%3Crect%20width%3D%22420%22%20height%3D%22280%22%20fill%3D%22url(%23Y)%22%20style%3D%22mix-blend-mode%3Ascreen%22%2F%3E%3Crect%20width%3D%22420%22%20height%3D%22280%22%20fill%3D%22url(%23X)%22%20style%3D%22mix-blend-mode%3Ascreen%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%22384%22%20height%3D%22244%22%20rx%3D%2222%22%20ry%3D%2222%22%20fill%3D%22%23808080%22%20filter%3D%22blur(12px)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" result="displacementMap" />
+    <feDisplacementMap in="SourceGraphic" in2="displacementMap" scale="140" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
+<style>
+  .liquid-glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 52%, rgba(255, 255, 255, 0.16) 100%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.1);
+    backdrop-filter: blur(10px) saturate(180%) brightness(1.1);
+    backdrop-filter: url(#lg-filter) blur(2.5px) saturate(1.5) brightness(1.08);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+      inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.4),
+      inset -1px -1px 1px rgba(255, 255, 255, 0.16),
+      inset 0 0 16px rgba(255, 255, 255, 0.12),
+      0 12px 36px rgba(0, 0, 0, 0.28);
+  }
+  .liquid-glass .liquid-glass {
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    backdrop-filter: blur(8px) saturate(140%);
+  }
+</style>
+<div data-pp-5 class="relative mx-auto w-full max-w-5xl text-slate-900 dark:text-white">
   <!-- Organic blurred light orbs behind the frosted slab -->
-  <div class="pointer-events-none absolute -top-24 left-12 h-72 w-72 rounded-full bg-white/80 dark:bg-white/12 blur-3xl"></div>
-  <div class="pointer-events-none absolute top-1/3 right-10 h-80 w-80 rounded-full bg-indigo-200/50 dark:bg-zinc-400/10 blur-3xl"></div>
-  <div class="pointer-events-none absolute -bottom-24 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-slate-300/60 dark:bg-white/10 blur-3xl"></div>
-
-  <!-- Editorial Split Header + Billing Toggle (no navbar) -->
+<!-- Editorial Split Header + Billing Toggle (no navbar) -->
   <div class="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
     <div>
       <h1 class="text-3xl font-medium tracking-[-0.03em] leading-[1.06] sm:text-5xl">Find Your Focus. On Your Terms.</h1>
       <p class="mt-2.5 max-w-lg text-xs leading-relaxed text-slate-600 dark:text-zinc-300 sm:text-sm">Simple plans to match your flow &mdash; whether you&rsquo;re building daily clarity or scaling async deep work across teams.</p>
     </div>
 
-    <div role="group" aria-label="Billing interval" class="inline-flex shrink-0 items-center gap-1 self-start rounded-full border border-slate-900/10 dark:border-white/20 bg-white/60 dark:bg-white/10 p-1 text-xs backdrop-blur-xl lg:self-auto">
+    <div role="group" aria-label="Billing interval" class="liquid-glass relative inline-flex shrink-0 items-center gap-1 self-start rounded-full p-1 text-xs lg:self-auto overflow-hidden dark:[text-shadow:0_1px_3px_rgba(0,0,0,0.38)]">
       <button type="button" data-pp5-bill="monthly" class="rounded-full bg-slate-900 dark:bg-white px-4 py-1.5 font-semibold text-white dark:text-slate-950 shadow-xs cursor-pointer transition">Monthly</button>
       <button type="button" data-pp5-bill="annual" class="rounded-full px-4 py-1.5 font-medium text-slate-700 dark:text-zinc-200 cursor-pointer transition">Annual <span class="ml-1 rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300">-25%</span></button>
     </div>
   </div>
 
   <!-- Continuous Unified Liquid Glass 3-Column Slab -->
-  <div class="relative mt-8 overflow-hidden rounded-[26px] border border-white/85 dark:border-white/25 bg-white/50 dark:bg-white/[0.08] backdrop-blur-2xl shadow-2xl">
+  <div class="liquid-glass relative mt-8 overflow-hidden rounded-[26px] dark:[text-shadow:0_1px_3px_rgba(0,0,0,0.38)]">
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent"></div>
 
     <div class="grid grid-cols-1 divide-y md:grid-cols-3 md:divide-x md:divide-y-0 divide-slate-900/10 dark:divide-white/15">
@@ -35,7 +55,7 @@
             <span class="text-xs text-slate-500 dark:text-zinc-400">forever</span>
           </p>
 
-          <a href="#" class="mt-6 block rounded-full border border-slate-900/15 dark:border-white/30 bg-white/55 dark:bg-white/[0.08] py-2.5 text-center text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/15 transition backdrop-blur-md">Get Started</a>
+          <a href="#" class="liquid-glass relative mt-6 block rounded-full py-2.5 text-center text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/15 transition overflow-hidden dark:[text-shadow:0_1px_3px_rgba(0,0,0,0.38)]">Get Started</a>
 
           <ul class="mt-6 space-y-2.5 text-xs text-slate-700 dark:text-zinc-200">
             <li>&#10003; 3 Focus Sessions per day</li>
@@ -61,7 +81,7 @@
             <span class="text-xs text-slate-500 dark:text-zinc-400">/mo</span>
           </p>
 
-          <a href="#" class="mt-6 block rounded-full border border-slate-900/20 dark:border-white/45 bg-slate-900 dark:bg-white/20 py-2.5 text-center text-xs font-semibold text-white hover:opacity-90 transition backdrop-blur-md shadow-sm">Subscribe now</a>
+          <a href="#" class="liquid-glass relative mt-6 block rounded-full py-2.5 text-center text-xs font-semibold text-white hover:opacity-90 transition overflow-hidden dark:[text-shadow:0_1px_3px_rgba(0,0,0,0.38)]">Subscribe now</a>
 
           <ul class="mt-6 space-y-2.5 text-xs text-slate-800 dark:text-zinc-100">
             <li>&#10003; Unlimited Focus Sessions</li>
@@ -88,7 +108,7 @@
             <span class="text-xs text-slate-500 dark:text-zinc-400">/mo</span>
           </p>
 
-          <a href="#" class="mt-6 block rounded-full border border-slate-900/15 dark:border-white/30 bg-white/55 dark:bg-white/[0.08] py-2.5 text-center text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/15 transition backdrop-blur-md">Subscribe now</a>
+          <a href="#" class="liquid-glass relative mt-6 block rounded-full py-2.5 text-center text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/15 transition overflow-hidden dark:[text-shadow:0_1px_3px_rgba(0,0,0,0.38)]">Subscribe now</a>
 
           <ul class="mt-6 space-y-2.5 text-xs text-slate-700 dark:text-zinc-200">
             <li>&#10003; Team Analytics Dashboard</li>
@@ -105,15 +125,15 @@
 
   <!-- Relevant Reassurance & Specs Bar -->
   <div class="relative mt-5 grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
-    <div class="rounded-2xl border border-white/75 dark:border-white/15 bg-white/45 dark:bg-white/[0.06] p-4 backdrop-blur-xl">
+    <div class="liquid-glass relative rounded-2xl p-4 overflow-hidden dark:[text-shadow:0_1px_3px_rgba(0,0,0,0.38)]">
       <p class="font-semibold">Zero-Knowledge Privacy</p>
       <p class="mt-1 text-[11px] text-slate-600 dark:text-zinc-300">Focus telemetry and distraction logs stay E2E encrypted on your devices.</p>
     </div>
-    <div class="rounded-2xl border border-white/75 dark:border-white/15 bg-white/45 dark:bg-white/[0.06] p-4 backdrop-blur-xl">
+    <div class="liquid-glass relative rounded-2xl p-4 overflow-hidden dark:[text-shadow:0_1px_3px_rgba(0,0,0,0.38)]">
       <p class="font-semibold">Native OS &amp; Health Sync</p>
       <p class="mt-1 text-[11px] text-slate-600 dark:text-zinc-300">Auto-silences notifications across macOS, iOS, Slack &amp; Google Calendar.</p>
     </div>
-    <div class="rounded-2xl border border-white/75 dark:border-white/15 bg-white/45 dark:bg-white/[0.06] p-4 backdrop-blur-xl">
+    <div class="liquid-glass relative rounded-2xl p-4 overflow-hidden dark:[text-shadow:0_1px_3px_rgba(0,0,0,0.38)]">
       <p class="font-semibold">Flexible Seat Proration</p>
       <p class="mt-1 text-[11px] text-slate-600 dark:text-zinc-300">Upgrade, downgrade, or pause any billing cycle in one click with zero fees.</p>
     </div>

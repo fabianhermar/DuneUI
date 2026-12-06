@@ -1,6 +1,29 @@
-<div class="relative mx-auto w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/20 bg-gradient-to-br from-sky-50 via-white to-indigo-100/80 dark:from-[#0B1221] dark:via-[#1B1744] dark:to-[#3B0764] p-6 shadow-2xl sm:p-10 text-slate-900 dark:text-white">
-  <div class="pointer-events-none absolute -top-24 right-10 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl"></div>
-  <header class="relative flex items-center justify-between rounded-full border border-slate-900/10 dark:border-white/20 bg-white/75 dark:bg-white/10 px-5 py-2.5 text-xs backdrop-blur-xl shadow-sm">
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+  <filter id="lg-filter" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22420%22%20height%3D%22280%22%20viewBox%3D%220%200%20420%20280%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22Y%22%20x1%3D%220%22%20x2%3D%220%22%20y1%3D%223%25%22%20y2%3D%2297%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230F0%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23000%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22X%22%20x1%3D%222%25%22%20x2%3D%2298%25%22%20y1%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23F00%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23000%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22420%22%20height%3D%22280%22%20fill%3D%22%23808080%22%2F%3E%3Cg%20filter%3D%22blur(2px)%22%3E%3Crect%20width%3D%22420%22%20height%3D%22280%22%20fill%3D%22%23000080%22%2F%3E%3Crect%20width%3D%22420%22%20height%3D%22280%22%20fill%3D%22url(%23Y)%22%20style%3D%22mix-blend-mode%3Ascreen%22%2F%3E%3Crect%20width%3D%22420%22%20height%3D%22280%22%20fill%3D%22url(%23X)%22%20style%3D%22mix-blend-mode%3Ascreen%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%22384%22%20height%3D%22244%22%20rx%3D%2222%22%20ry%3D%2222%22%20fill%3D%22%23808080%22%20filter%3D%22blur(12px)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" result="displacementMap" />
+    <feDisplacementMap in="SourceGraphic" in2="displacementMap" scale="140" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
+<style>
+  .liquid-glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 52%, rgba(255, 255, 255, 0.16) 100%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.1);
+    backdrop-filter: blur(10px) saturate(180%) brightness(1.1);
+    backdrop-filter: url(#lg-filter) blur(2.5px) saturate(1.5) brightness(1.08);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+      inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.4),
+      inset -1px -1px 1px rgba(255, 255, 255, 0.16),
+      inset 0 0 16px rgba(255, 255, 255, 0.12),
+      0 12px 36px rgba(0, 0, 0, 0.28);
+  }
+  .liquid-glass .liquid-glass {
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    backdrop-filter: blur(8px) saturate(140%);
+  }
+</style>
+<div class="relative mx-auto w-full max-w-5xl text-slate-900 dark:text-white">
+<header class="liquid-glass relative flex items-center justify-between rounded-full px-5 py-2.5 text-xs overflow-hidden dark:[text-shadow:0_1px_3px_rgba(0,0,0,0.38)]">
     <div class="flex items-center gap-2"><span class="size-2.5 rounded-full bg-cyan-500"></span><span class="font-bold text-sm tracking-tight">Aether OS 2.0</span></div>
     <nav class="hidden sm:flex gap-6 font-medium text-slate-600 dark:text-white/80"><a href="#">Focus Modes</a><a href="#">Canvas</a><a href="#">Spatial Audio</a></nav>
     <a href="#" class="rounded-full bg-slate-900 dark:bg-white px-4 py-1.5 font-semibold text-white dark:text-slate-950 hover:opacity-90 transition">Get Beta &rarr;</a>
@@ -11,7 +34,7 @@
     <h1 class="mx-auto mt-4 max-w-2xl text-4xl font-bold tracking-[-0.03em] leading-[1.03] sm:text-6xl">The ambient workspace crafted for flow.</h1>
     <p class="mx-auto mt-3.5 max-w-md text-sm text-slate-700 dark:text-white/80 sm:text-base">Translucent multi-plane surfaces, calm notification batching, and zero-distraction typography built for deep creative work.</p>
 
-    <div class="mx-auto mt-8 max-w-3xl rounded-[26px] border border-white/80 dark:border-white/20 bg-white/60 dark:bg-white/[0.08] p-2.5 backdrop-blur-2xl shadow-2xl">
+    <div class="liquid-glass relative mx-auto mt-8 max-w-3xl rounded-[26px] p-2.5 overflow-hidden dark:[text-shadow:0_1px_3px_rgba(0,0,0,0.38)]">
       <div class="grid grid-cols-1 gap-3 text-left sm:grid-cols-3 text-xs">
         <div class="rounded-2xl border border-white/90 dark:border-white/15 bg-white/80 dark:bg-white/10 p-4 shadow-xs">
           <p class="font-mono text-[10px] font-bold text-cyan-700 dark:text-cyan-300">DEEP WORK</p>
