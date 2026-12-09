@@ -11,13 +11,13 @@
   <h3>Architectural interface primitives for Tailwind CSS v4.</h3>
 
   <p>
-    An open-source collection of <strong>600 responsive UI components</strong> across <strong>60 categories</strong> and <strong>606 geometric SVG icons</strong>—crafted for teams who reject generic templates. Zero runtime lock-in, strict semantic HTML5 markup, copy and paste ready.
+    An open-source collection of <strong>600 responsive UI components</strong> across <strong>60 categories</strong> and <strong>644 geometric SVG icons</strong>—crafted for teams who reject generic templates. Zero runtime lock-in, strict semantic HTML5 markup, copy and paste ready.
   </p>
 
   <p>
     <a href="https://duneui.dev"><img src="https://img.shields.io/badge/Live-duneui.dev-B5542D?style=for-the-badge" alt="Live Site" /></a>
     <a href="https://duneui.dev/components"><img src="https://img.shields.io/badge/Components-600%20Specs-161412?style=for-the-badge" alt="600 Components" /></a>
-    <a href="https://duneui.dev/icons"><img src="https://img.shields.io/badge/SVG%20Icons-606%20Glyphs-161412?style=for-the-badge" alt="606 SVG Icons" /></a>
+    <a href="https://duneui.dev/icons"><img src="https://img.shields.io/badge/SVG%20Icons-644%20Glyphs-161412?style=for-the-badge" alt="644 SVG Icons" /></a>
     <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind%20CSS-v4-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS v4" /></a>
     <a href="https://github.com/FabianHermar/DuneUI/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/FabianHermar/DuneUI/ci.yml?branch=main&label=CI%20%26%20Quality%20Gate&style=for-the-badge" alt="CI & Quality Gate Status" /></a>
   </p>
@@ -100,9 +100,9 @@ Inspect every component in an isolated live canvas before copying a single line 
 
 ---
 
-### NeoIcons Studio — 606 Geometric SVG Glyphs
+### NeoIcons Studio — 644 Geometric SVG Glyphs
 
-Precision `24×24` optical-grid icons organized across **16 categories** and **5 audience presets**. Switch globally between **Duotone**, **Two-Tone**, and **Stroke**, customize size (`16px`–`32px`), stroke weight (`1.25`–`2`), ink color, and surface, then copy raw **SVG**, **React JSX**, or download `.svg` directly from the inspector bar.
+Precision `24×24` optical-grid icons organized across **16 categories**, a dynamic **New** release filter, and **5 audience presets**. Switch globally between **Duotone**, **Two-Tone**, **Stroke**, **Solid**, and **Solid Duo**, customize size (`16px`–`32px`), stroke weight (`1.25`–`2`), ink color, and surface, then copy raw **SVG**, **React JSX**, or download `.svg` directly from the inspector bar.
 
 <p align="center">
   <a href="https://duneui.dev/icons" target="_blank" rel="noreferrer">
@@ -166,7 +166,7 @@ Zero-package integration guides covering Tailwind CSS v4 installation (**Vite**,
 ## ✨ Key Capabilities
 
 - **60 Component Families · 600 Responsive Specs** — Curated across Application UI, E-Commerce, and Marketing with 10 distinct aesthetic variants per category.
-- **606 Precision SVG Icons (`/icons`)** — `24×24` viewBox glyphs supporting **Stroke**, **Duotone**, and **Two-Tone** modes with instant `.svg` download and SVG / JSX copy.
+- **644 Precision SVG Icons (`/icons`)** — `24×24` viewBox glyphs supporting **Stroke**, **Duotone**, **Two-Tone**, **Solid**, and **Solid Duo** modes, a dynamic **New** filter, instant `.svg` download, and SVG / JSX copy.
 - **Interactive Specimen Workbench** — Lazy-mounted sandboxed iframes, live responsive viewport resizing, stage theme switching, and build-time Shiki syntax highlighting.
 - **Stack Agnostic** — Pure semantic HTML5 and **Tailwind CSS v4** utilities. Drop into HTML, React, Next.js, Vue, Nuxt, Svelte, Preact, Astro, Laravel Blade, or Rails ERB.
 - **Zero Package Lock-In** — No npm package or opaque wrapper components. Copy the source, own every utility class, and evolve it with your design system.
@@ -188,7 +188,7 @@ DuneUI organizes **60 component categories** (`10` distinct specs each) across t
 | Suite | Route | Status | Description |
 | :--- | :--- | :---: | :--- |
 | **Tailwind CSS Kit** | [`/components`](https://duneui.dev/components) | **Live** | 60 categories · 600 responsive Tailwind CSS v4 specs |
-| **NeoIcons SVG Library** | [`/icons`](https://duneui.dev/icons) | **Live** | 606 geometric `24×24` SVG glyphs across 16 categories |
+| **NeoIcons SVG Library** | [`/icons`](https://duneui.dev/icons) | **Live** | 644 geometric `24×24` SVG glyphs across 16 categories & 5 styles |
 | **Documentation** | [`/docs`](https://duneui.dev/docs) | **Live** | Setup, interactive JS patterns & multi-framework guides |
 | **Pure CSS Kit** | [`/css`](https://duneui.dev/css) | *Coming Soon* | Zero-compiler CSS modules with native custom properties |
 | **Full-Page Templates** | [`/templates`](https://duneui.dev/templates) | *Coming Soon* | Complete multi-section blueprints for SaaS, AI, Fintech & Editorial |
@@ -265,7 +265,7 @@ pnpm exec playwright install --with-deps
 │   ├── constants/           # Directory card metadata (Card.ts) & FAQs (FAQ.ts)
 │   ├── content/             # Markdown/MDX collections (changelog)
 │   ├── data/
-│   │   ├── icons/           # 606 SVG icon definitions grouped by category
+│   │   ├── icons/           # 644 SVG icon definitions grouped by category
 │   │   ├── snippets/        # Component specs organized by <domain>/<category>/
 │   │   │   ├── application-ui/
 │   │   │   ├── ecommerce/
