@@ -78,7 +78,8 @@ export const DEVICES_ICONS: SvgIconItem[] = [
 		category: 'Devices',
 		tags: 'offline disconnected no signal',
 		outlinePaths: ['M9.5 6.3a13 13 0 0 1 11.3 2.2', 'M3.2 8.5a13 13 0 0 1 2.8-2', 'M13.8 10.6a8.5 8.5 0 0 1 3.7 1.6', 'M6.5 12.2a8.5 8.5 0 0 1 2.6-1.4', 'M9.8 15.8a4 4 0 0 1 4.4 0', 'M12 19.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z'],
-		accentPaths: ['M3 3l18 18']
+		accentPaths: ['M3 3l18 18'],
+		duotonePaths: ['M12 19.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z']
 	},
 	{
 		name: 'bluetooth',
@@ -145,7 +146,7 @@ export const DEVICES_ICONS: SvgIconItem[] = [
 		name: 'signal',
 		category: 'Devices',
 		tags: 'cellular bars network strength',
-		outlinePaths: ['M4 18v-2', 'M9 18v-5', 'M14 18V9', 'M19 18V5'],
+		outlinePaths: ['M4 18v-2', 'M9 18v-5'],
 		accentPaths: ['M14 18V9', 'M19 18V5']
 	},
 	{

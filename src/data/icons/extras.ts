@@ -51,6 +51,14 @@ export const EXTRA_ICONS: SvgIconItem[] = [
 			'M15 6.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z',
 			'M15 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z',
 			'M15 20.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z'
+		],
+		duotonePaths: [
+			'M9 6.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z',
+			'M9 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z',
+			'M9 20.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z',
+			'M15 6.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z',
+			'M15 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z',
+			'M15 20.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z'
 		]
 	},
 	{
@@ -88,18 +96,10 @@ export const EXTRA_ICONS: SvgIconItem[] = [
 	{
 		name: 'moon-sun',
 		category: 'Interface',
-		tags: 'theme toggle appearance dark light',
-		outlinePaths: [
-			'M9.5 18a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z',
-			'M9.5 8.5V7.3',
-			'M9.5 21.7v-1.2',
-			'M3.5 14.5H2.3',
-			'M5.3 10.3l-.9-.9',
-			'M5.3 18.7l-.9.9',
-			'M13.7 18.7l.9.9'
-		],
-		accentPaths: ['M16.2 3a4.2 4.2 0 1 0 4.8 4.8 3.5 3.5 0 0 1-4.8-4.8Z'],
-		duotonePaths: ['M9.5 18a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z', 'M16.2 3a4.2 4.2 0 1 0 4.8 4.8 3.5 3.5 0 0 1-4.8-4.8Z']
+		tags: 'theme toggle appearance dark light contrast',
+		outlinePaths: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z', 'M12 3v18'],
+		accentPaths: ['M15.5 9h2', 'M15.5 12h3', 'M15.5 15h2'],
+		duotonePaths: ['M12 3a9 9 0 0 0 0 18V3Z']
 	},
 	{
 		name: 'pin-off',
@@ -362,7 +362,8 @@ export const EXTRA_ICONS: SvgIconItem[] = [
 		category: 'Devices',
 		tags: 'port drive connect cable',
 		outlinePaths: ['M12 20v-14', 'M10 6l2-3 2 3H10Z'],
-		accentPaths: ['M12 16l-4.5-3.5V9.5', 'M12 13l4.5-3V8', 'M7.5 9.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z', 'M15.5 6.5h2v2h-2z']
+		accentPaths: ['M12 16l-4.5-3.5V9.5', 'M12 13l4.5-3V8', 'M7.5 9.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z', 'M15.5 6.5h2v2h-2Z'],
+		duotonePaths: ['M10 6l2-3 2 3H10Z', 'M7.5 9.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z', 'M15.5 6.5h2v2h-2Z']
 	},
 	{
 		name: 'plug-power',

@@ -128,7 +128,7 @@ export const MEDIA_ICONS: SvgIconItem[] = [
 		name: 'waveform',
 		category: 'Media',
 		tags: 'voice equalizer sound frequency',
-		outlinePaths: ['M4 10v4', 'M8 7v10', 'M12 4v16', 'M16 7v10', 'M20 10v4'],
+		outlinePaths: ['M4 10v4', 'M12 4v16', 'M20 10v4'],
 		accentPaths: ['M8 7v10', 'M16 7v10']
 	},
 	{
@@ -210,7 +210,8 @@ export const MEDIA_ICONS: SvgIconItem[] = [
 		name: 'brush',
 		category: 'Media',
 		tags: 'paint studio illustrate stroke',
-		outlinePaths: ['M18.5 3.5 9.8 12.2a2.5 2.5 0 0 1 2 2l8.7-8.7a1.4 1.4 0 0 0-2-2Z', 'M9.8 12.2A3.5 3.5 0 0 0 5 15.5c0 1.4-.9 2.3-2 2.7 1.4 1.2 3.3 1.8 5.2 1.3A3.5 3.5 0 0 0 11.8 14.2'],
-		duotonePaths: ['M9.8 12.2A3.5 3.5 0 0 0 5 15.5c0 1.4-.9 2.3-2 2.7 1.4 1.2 3.3 1.8 5.2 1.3A3.5 3.5 0 0 0 11.8 14.2']
+		outlinePaths: ['M18.5 3.5 9.8 12.2a2.5 2.5 0 0 1 2 2l8.7-8.7a1.4 1.4 0 0 0-2-2Z'],
+		accentPaths: ['M9.8 12.2A3.5 3.5 0 0 0 5 15.5c0 1.4-.9 2.3-2 2.7 1.4 1.2 3.3 1.8 5.2 1.3A3.5 3.5 0 0 0 11.8 14.2Z'],
+		duotonePaths: ['M9.8 12.2A3.5 3.5 0 0 0 5 15.5c0 1.4-.9 2.3-2 2.7 1.4 1.2 3.3 1.8 5.2 1.3A3.5 3.5 0 0 0 11.8 14.2Z']
 	}
 ]

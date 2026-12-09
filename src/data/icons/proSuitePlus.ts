@@ -160,7 +160,8 @@ export const PRO_SUITE_PLUS_ICONS: SvgIconItem[] = [
 			'M20 13.5h2',
 			'M15 11.5v2'
 		],
-		accentPaths: ['M3 3l18 18']
+		accentPaths: ['M3 3l18 18'],
+		duotonePaths: ['M4 10.5A3 3 0 0 1 7 7.5h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6Z']
 	},
 	{
 		name: 'activity-square',

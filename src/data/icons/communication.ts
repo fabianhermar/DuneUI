@@ -215,9 +215,9 @@ export const COMMUNICATION_ICONS: SvgIconItem[] = [
 	{
 		name: 'badge-alert',
 		category: 'Communication',
-		tags: 'notice status warning banner',
-		outlinePaths: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z'],
-		accentPaths: ['M12 7.5v5.5', 'M12 16.5h.01'],
-		duotonePaths: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z']
+		tags: 'notice status warning seal banner',
+		outlinePaths: ['M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z'],
+		accentPaths: ['M12 8v4.5', 'M12 16h.01'],
+		duotonePaths: ['M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z']
 	}
 ]

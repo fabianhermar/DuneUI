@@ -26,7 +26,7 @@ export const DESIGN_ICONS: SvgIconItem[] = [
 		name: 'align-justify',
 		category: 'Design',
 		tags: 'typography text block editorial',
-		outlinePaths: ['M3.5 6h17', 'M3.5 10h17', 'M3.5 14h17', 'M3.5 18h17'],
+		outlinePaths: ['M3.5 6h17', 'M3.5 14h17'],
 		accentPaths: ['M3.5 10h17', 'M3.5 18h17']
 	},
 	{

@@ -1,17 +1,25 @@
 ---
 import Layout from '@/layouts/Layout.astro'
 import Container from '@/core/components/Container.astro'
-import { ICON_CATEGORIES, SVG_ICONS_CATALOG } from '@/data/svgIconsCatalog'
+import { ICON_CATEGORIES, NEW_ICON_NAMES, SVG_ICONS_CATALOG } from '@/data/svgIconsCatalog'
+import { classifyIconLayers } from '@/lib/iconGeometry'
+
+const newIconsCount = SVG_ICONS_CATALOG.filter((i) => NEW_ICON_NAMES.has(i.name)).length
 
 const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 	name: cat,
 	count: SVG_ICONS_CATALOG.filter((i) => i.category === cat).length
 }))
+
+const classifiedIcons = SVG_ICONS_CATALOG.map((icon) => ({
+	icon,
+	layers: classifyIconLayers(icon)
+}))
 ---
 
 <Layout
 	title='SVG Icons Library · DuneUI'
-	description={`${SVG_ICONS_CATALOG.length}+ precision 24x24 geometric SVG icons in Stroke, Duotone, and Two-Tone styles. Built for developers, designers, and everyday apps.`}
+	description={`${SVG_ICONS_CATALOG.length}+ precision 24x24 geometric SVG icons in Stroke, Duotone, Two-Tone, Solid, and Solid Duo styles. Built for developers, designers, and everyday apps.`}
 >
 	<section class='border-b border-rule bg-paper pt-12 pb-20 sm:pt-16 sm:pb-28'>
 		<Container>
@@ -23,7 +31,7 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 						<span class='text-rule-strong'>/</span>
 						<span>{SVG_ICONS_CATALOG.length} PREMIUM SVG GLYPHS</span>
 						<span class='text-rule-strong'>/</span>
-						<span>STROKE · DUOTONE · TWO-TONE</span>
+						<span>STROKE · DUOTONE · TWO-TONE · SOLID · SOLID DUO</span>
 					</div>
 					<h1 class='mt-3 font-heading text-4xl font-bold leading-[1.02] tracking-tight text-ink sm:text-6xl'>
 						Sculpted{' '}
@@ -65,7 +73,9 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 						{[
 							{ id: 'duotone', label: 'Duotone' },
 							{ id: 'twotone', label: 'Two-Tone' },
-							{ id: 'stroke', label: 'Stroke' }
+							{ id: 'stroke', label: 'Stroke' },
+							{ id: 'solid', label: 'Solid' },
+							{ id: 'solid-duo', label: 'Solid Duo' }
 						].map((st) => (
 							<button
 								type='button'
@@ -92,7 +102,7 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 					</div>
 
 					<!-- Stroke -->
-					<div class='flex items-center gap-1 border border-rule bg-paper p-1'>
+					<div id='icons-stroke-group' class='flex items-center gap-1 border border-rule bg-paper p-1 transition-opacity'>
 						<span class='px-2 uppercase text-ink-muted'>Stroke</span>
 						{['1.25', '1.5', '1.75', '2'].map((sw) => (
 							<button
@@ -103,6 +113,7 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 								{sw}
 							</button>
 						))}
+						<span id='icons-stroke-fixed' class='hidden px-2 text-[10px] uppercase tracking-wider text-ink-muted'>Fixed</span>
 					</div>
 				</div>
 
@@ -171,6 +182,18 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 					All ({SVG_ICONS_CATALOG.length})
 				</button>
 				{
+					newIconsCount > 0 && (
+						<button
+							type='button'
+							data-icon-cat='New'
+							class='cursor-pointer border border-rule bg-paper-elevated px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-ink-secondary transition-colors hover:border-ink hover:text-ink'
+						>
+							<span class='mr-1.5 inline-block size-1.5 rounded-full bg-clay align-middle' aria-hidden='true' />
+							New ({newIconsCount})
+						</button>
+					)
+				}
+				{
 					categoryCounts.map((cat) => (
 						<button
 							type='button'
@@ -192,46 +215,76 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 				class='grid grid-cols-2 border-l border-t border-rule bg-paper-elevated transition-colors sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8'
 			>
 				{
-					SVG_ICONS_CATALOG.map((icon) => (
-						<button
-							type='button'
-							data-icon-card
-							data-name={icon.name}
-							data-category={icon.category}
-							data-tags={icon.tags}
-							data-search={`${icon.name} ${icon.tags} ${icon.category}`.toLowerCase()}
-							class='icon-card group relative flex aspect-square cursor-pointer flex-col items-center justify-center gap-3 border-b border-r border-rule p-3 transition-colors duration-150 hover:bg-paper-recessed/70 focus:outline-none'
-							title={`Click to copy & inspect ${icon.name}.svg`}
-						>
-							<span class='absolute right-2 top-2 font-mono text-[9px] uppercase tracking-wider text-clay opacity-0 transition-opacity duration-150 group-hover:opacity-100'>
-								SELECT
-							</span>
-							<svg
-								data-icon-svg
-								style='width:24px;height:24px;color:var(--icon-primary);'
-								class='transition-transform duration-150 group-hover:scale-110'
-								viewBox='0 0 24 24'
-								fill='none'
-								stroke='currentColor'
-								stroke-width='1.75'
-								stroke-linecap='round'
-								stroke-linejoin='round'
+					classifiedIcons.map(({ icon, layers }) => {
+						const hasCutout = layers.hasBody && layers.innerAccents.length > 0
+						const maskId = `solid-mask-${icon.name}`
+						return (
+							<button
+								type='button'
+								data-icon-card
+								data-name={icon.name}
+								data-category={icon.category}
+								data-is-new={String(NEW_ICON_NAMES.has(icon.name))}
+								data-tags={icon.tags}
+								data-has-body={String(layers.hasBody)}
+								data-search={`${icon.name} ${icon.tags} ${icon.category}`.toLowerCase()}
+								class='icon-card group relative flex aspect-square cursor-pointer flex-col items-center justify-center gap-3 border-b border-r border-rule p-3 transition-colors duration-150 [contain-intrinsic-size:auto_116px] [content-visibility:auto] hover:bg-paper-recessed/70 focus:outline-none'
+								title={`Click to copy & inspect ${icon.name}.svg`}
 							>
-								{(icon.duotonePaths || []).map((d) => (
-									<path data-layer='duotone' d={d} stroke='none' fill='currentColor' fill-opacity='0.14' />
-								))}
-								{icon.outlinePaths.map((d) => (
-									<path data-layer='outline' d={d} />
-								))}
-								{(icon.accentPaths || []).map((d) => (
-									<path data-layer='accent' d={d} />
-								))}
-							</svg>
-							<span class='icon-label max-w-full truncate font-mono text-[10px] text-ink-muted transition-colors duration-150 group-hover:text-ink'>
-								{icon.name}
-							</span>
-						</button>
-					))
+								<span class='absolute right-2 top-2 font-mono text-[9px] uppercase tracking-wider text-clay opacity-0 transition-opacity duration-150 group-hover:opacity-100'>
+									SELECT
+								</span>
+								<svg
+									data-icon-svg
+									style='width:24px;height:24px;color:var(--icon-primary);'
+									class='transition-transform duration-150 group-hover:scale-110'
+									viewBox='0 0 24 24'
+									fill='none'
+									stroke='currentColor'
+									stroke-width='1.75'
+									stroke-linecap='round'
+									stroke-linejoin='round'
+								>
+									{hasCutout && (
+										<defs>
+											<mask id={maskId}>
+												<rect width='24' height='24' fill='white' />
+												{layers.innerAccents.map((a) => (
+													<path
+														d={a.d}
+														fill={a.isClosed ? 'black' : 'none'}
+														stroke='black'
+														stroke-width={a.isClosed ? '0.9' : '2.15'}
+														stroke-linecap='round'
+														stroke-linejoin='round'
+													/>
+												))}
+											</mask>
+										</defs>
+									)}
+									{layers.hasBody && (
+										<g data-layer='solid-body' mask={hasCutout ? `url(#${maskId})` : undefined}>
+											{layers.duotone.map((d) => (
+												<path d={d} fill='currentColor' stroke='currentColor' stroke-width='0.75' stroke-linejoin='round' />
+											))}
+										</g>
+									)}
+									{layers.duotone.map((d) => (
+										<path data-layer='duotone' d={d} stroke='none' fill='currentColor' fill-opacity='0.14' />
+									))}
+									{layers.outlines.map((o) => (
+										<path data-layer='outline' data-body-outline={String(o.isBody)} d={o.d} />
+									))}
+									{layers.accents.map((a) => (
+										<path data-layer='accent' data-accent-pos={a.pos} data-closed={String(a.isClosed)} d={a.d} />
+									))}
+								</svg>
+								<span class='icon-label max-w-full truncate font-mono text-[10px] text-ink-muted transition-colors duration-150 group-hover:text-ink'>
+									{icon.name}
+								</span>
+							</button>
+						)
+					})
 				}
 			</div>
 
@@ -320,6 +373,7 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 					<p id='inspector-tags' class='mt-1 truncate font-accent text-xs text-white/60'>
 						biometric sso touch id
 					</p>
+					<div id='inspector-size-strip' class='mt-2 flex items-end gap-3 border-t border-white/10 pt-2 text-paper-elevated/85'></div>
 				</div>
 			</div>
 
@@ -360,6 +414,9 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 
 <style>
 	/* Style modes */
+	#icons-grid [data-layer='solid-body'] {
+		display: none;
+	}
 	#icons-grid[data-style='stroke'] [data-layer='duotone'] {
 		display: none;
 	}
@@ -375,6 +432,57 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 	}
 	#icons-grid[data-style='twotone'] [data-layer='accent'] {
 		stroke: var(--icon-accent);
+	}
+
+	/* Solid mode: true SVG <mask> negative-space cutouts for inner accents + solid outer details */
+	#icons-grid[data-style='solid'] [data-layer='solid-body'] {
+		display: block;
+	}
+	#icons-grid[data-style='solid'] [data-layer='duotone'] {
+		display: none;
+	}
+	#icons-grid[data-style='solid'] [data-layer='outline'][data-body-outline='true'] {
+		display: none;
+	}
+	#icons-grid[data-style='solid'] [data-layer='outline'][data-body-outline='false'] {
+		stroke: currentColor;
+		stroke-width: 2.15;
+	}
+	#icons-grid[data-style='solid'] [data-layer='accent'][data-accent-pos='inner'] {
+		display: none;
+	}
+	#icons-grid[data-style='solid'] [data-layer='accent'][data-accent-pos='outer'] {
+		stroke: currentColor;
+		stroke-width: 2.15;
+	}
+	#icons-grid[data-style='solid'] [data-layer='accent'][data-accent-pos='outer'][data-closed='true'] {
+		fill: currentColor;
+		stroke-width: 1.25;
+	}
+
+	/* Solid Duo mode: 38% translucent solid body + muted structural stems + 100% crisp foreground accents */
+	#icons-grid[data-style='solid-duo'] [data-layer='duotone'] {
+		display: block;
+		fill: currentColor;
+		fill-opacity: 0.38;
+		stroke: none;
+	}
+	#icons-grid[data-style='solid-duo'] [data-layer='outline'][data-body-outline='true'] {
+		display: none;
+	}
+	#icons-grid[data-style='solid-duo'] [data-layer='outline'][data-body-outline='false'] {
+		stroke: currentColor;
+		stroke-opacity: 0.42;
+		stroke-width: 2.05;
+	}
+	#icons-grid[data-style='solid-duo'] [data-layer='accent'] {
+		stroke: currentColor;
+		stroke-width: 2.15;
+		stroke-opacity: 1;
+	}
+	#icons-grid[data-style='solid-duo'] [data-layer='accent'][data-closed='true'] {
+		fill: currentColor;
+		stroke-width: 1.25;
 	}
 
 	/* Dark surface mode */
@@ -408,12 +516,23 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 </style>
 
 <script>
+	interface OutlineMeta {
+		d: string
+		isBody: boolean
+	}
+
+	interface AccentMeta {
+		d: string
+		pos: 'inner' | 'outer'
+		isClosed: boolean
+	}
+
 	interface SelectedIconData {
 		name: string
 		category: string
 		tags: string
-		outline: string[]
-		accent: string[]
+		outline: OutlineMeta[]
+		accent: AccentMeta[]
 		duotone: string[]
 	}
 
@@ -435,6 +554,7 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 		const surfaceToggle = document.getElementById('icons-surface-toggle')
 		const inspector = document.getElementById('icon-inspector')
 		const inspectorPreview = document.getElementById('inspector-preview')
+		const inspectorSizeStrip = document.getElementById('inspector-size-strip')
 		const inspectorName = document.getElementById('inspector-name')
 		const inspectorCategory = document.getElementById('inspector-category')
 		const inspectorTags = document.getElementById('inspector-tags')
@@ -442,6 +562,8 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 		const inspectorCopyJsx = document.getElementById('inspector-copy-jsx')
 		const inspectorDownload = document.getElementById('inspector-download')
 		const inspectorClose = document.getElementById('inspector-close')
+		const strokeGroup = document.getElementById('icons-stroke-group')
+		const strokeFixedLabel = document.getElementById('icons-stroke-fixed')
 
 		if (!grid || grid.getAttribute('data-bound') === 'true') return
 		grid.setAttribute('data-bound', 'true')
@@ -449,11 +571,13 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 		const cards = Array.from(grid.querySelectorAll<HTMLButtonElement>('[data-icon-card]'))
 		const totalCount = cards.length
 
+		type IconStyleMode = 'duotone' | 'twotone' | 'stroke' | 'solid' | 'solid-duo'
+
 		let activeCat = 'All'
 		let activeRoleCats: string[] | null = null
 		let curSize = '24'
 		let curStroke = '1.75'
-		let curStyle: 'duotone' | 'twotone' | 'stroke' = 'duotone'
+		let curStyle: IconStyleMode = 'duotone'
 		let curSurface: 'light' | 'dark' = 'light'
 		let curPrimary = '#161412'
 		let curAccent = '#B5542D'
@@ -544,37 +668,130 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 		const escapeAttr = (value: string) =>
 			value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-		const buildSvgMarkup = (icon: SelectedIconData, jsx = false, sizeOverride?: string) => {
+		const buildSvgMarkup = (
+			icon: SelectedIconData,
+			jsx = false,
+			sizeOverride?: string,
+			darkPreview = false,
+			maskPrefix = ''
+		) => {
 			const sz = escapeAttr(String(sizeOverride || curSize).replace(/[^0-9.]/g, '') || '24')
-			const safeStroke = escapeAttr(String(curStroke).replace(/[^0-9.]/g, '') || '1.75')
-			const safeAccent = escapeAttr(curAccent)
+			const isFixedStyle = curStyle === 'solid' || curStyle === 'solid-duo'
+			const safeStroke = escapeAttr(
+				isFixedStyle ? '2.15' : String(curStroke).replace(/[^0-9.]/g, '') || '1.75'
+			)
+			const safeAccent = escapeAttr(darkPreview ? '#C9955B' : curAccent)
+			const hasBody = icon.duotone.length > 0
+			const innerAccents = icon.accent.filter((a) => a.pos === 'inner')
+			const outerAccents = icon.accent.filter((a) => a.pos === 'outer')
+			const safeName = icon.name.replace(/[^a-zA-Z0-9_-]/g, '') || 'icon'
+			const maskId = `${maskPrefix}solid-mask-${safeName}`
 			const layers: string[] = []
 
-			if (curStyle !== 'stroke' && icon.duotone.length > 0) {
-				const fillVal = curStyle === 'twotone' ? safeAccent : 'currentColor'
-				const op = curStyle === 'twotone' ? '0.16' : '0.14'
+			if (curStyle === 'solid') {
+				const hasCutout = hasBody && innerAccents.length > 0
+				if (hasCutout) {
+					const maskPaths = innerAccents
+						.map((a) => {
+							const safeD = escapeAttr(a.d)
+							const fillAttr = a.isClosed ? 'black' : 'none'
+							const sw = a.isClosed ? '0.9' : '2.15'
+							return jsx
+								? `      <path d="${safeD}" fill="${fillAttr}" stroke="black" strokeWidth={${sw}} strokeLinecap="round" strokeLinejoin="round" />`
+								: `      <path d="${safeD}" fill="${fillAttr}" stroke="black" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" />`
+						})
+						.join('\n')
+					layers.push(
+						`  <defs>\n    <mask id="${maskId}">\n      <rect width="24" height="24" fill="white" />\n${maskPaths}\n    </mask>\n  </defs>`
+					)
+				}
+				if (hasBody) {
+					const bodyPaths = icon.duotone
+						.map((d) => {
+							const safeD = escapeAttr(d)
+							return jsx
+								? `    <path d="${safeD}" fill="currentColor" stroke="currentColor" strokeWidth={0.75} strokeLinejoin="round" />`
+								: `    <path d="${safeD}" fill="currentColor" stroke="currentColor" stroke-width="0.75" stroke-linejoin="round" />`
+						})
+						.join('\n')
+					const maskAttr = hasCutout ? ` mask="url(#${maskId})"` : ''
+					layers.push(`  <g${maskAttr}>\n${bodyPaths}\n  </g>`)
+				}
+				icon.outline
+					.filter((o) => !o.isBody)
+					.forEach((o) => {
+						layers.push(`  <path d="${escapeAttr(o.d)}" />`)
+					})
+				outerAccents.forEach((a) => {
+					const safeD = escapeAttr(a.d)
+					if (a.isClosed) {
+						layers.push(
+							jsx
+								? `  <path d="${safeD}" fill="currentColor" strokeWidth={1.25} />`
+								: `  <path d="${safeD}" fill="currentColor" stroke-width="1.25" />`
+						)
+					} else {
+						layers.push(`  <path d="${safeD}" />`)
+					}
+				})
+			} else if (curStyle === 'solid-duo') {
 				icon.duotone.forEach((d) => {
 					const safeD = escapeAttr(d)
-					if (jsx) {
-						layers.push(`  <path d="${safeD}" stroke="none" fill="${fillVal}" fillOpacity="${op}" />`)
+					layers.push(
+						jsx
+							? `  <path d="${safeD}" stroke="none" fill="currentColor" fillOpacity="0.38" />`
+							: `  <path d="${safeD}" stroke="none" fill="currentColor" fill-opacity="0.38" />`
+					)
+				})
+				icon.outline
+					.filter((o) => !o.isBody)
+					.forEach((o) => {
+						const safeD = escapeAttr(o.d)
+						layers.push(
+							jsx
+								? `  <path d="${safeD}" strokeOpacity="0.42" strokeWidth={2.05} />`
+								: `  <path d="${safeD}" stroke-opacity="0.42" stroke-width="2.05" />`
+						)
+					})
+				icon.accent.forEach((a) => {
+					const safeD = escapeAttr(a.d)
+					if (a.isClosed) {
+						layers.push(
+							jsx
+								? `  <path d="${safeD}" fill="currentColor" strokeWidth={1.25} />`
+								: `  <path d="${safeD}" fill="currentColor" stroke-width="1.25" />`
+						)
 					} else {
-						layers.push(`  <path d="${safeD}" stroke="none" fill="${fillVal}" fill-opacity="${op}" />`)
+						layers.push(`  <path d="${safeD}" />`)
+					}
+				})
+			} else {
+				if (curStyle !== 'stroke' && hasBody) {
+					const fillVal = curStyle === 'twotone' ? safeAccent : 'currentColor'
+					const op = curStyle === 'twotone' ? '0.18' : '0.14'
+					icon.duotone.forEach((d) => {
+						const safeD = escapeAttr(d)
+						if (jsx) {
+							layers.push(`  <path d="${safeD}" stroke="none" fill="${fillVal}" fillOpacity="${op}" />`)
+						} else {
+							layers.push(`  <path d="${safeD}" stroke="none" fill="${fillVal}" fill-opacity="${op}" />`)
+						}
+					})
+				}
+
+				icon.outline.forEach((o) => {
+					layers.push(`  <path d="${escapeAttr(o.d)}" />`)
+				})
+
+				icon.accent.forEach((a) => {
+					const safeD = escapeAttr(a.d)
+					if (curStyle === 'twotone') {
+						layers.push(`  <path d="${safeD}" stroke="${safeAccent}" />`)
+					} else {
+						layers.push(`  <path d="${safeD}" />`)
 					}
 				})
 			}
-
-			icon.outline.forEach((d) => {
-				layers.push(`  <path d="${escapeAttr(d)}" />`)
-			})
-
-			icon.accent.forEach((d) => {
-				const safeD = escapeAttr(d)
-				if (curStyle === 'twotone') {
-					layers.push(`  <path d="${safeD}" stroke="${safeAccent}" />`)
-				} else {
-					layers.push(`  <path d="${safeD}" />`)
-				}
-			})
 
 			if (jsx) {
 				return `<svg\n  xmlns="http://www.w3.org/2000/svg"\n  width={${sz}}\n  height={${sz}}\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  strokeWidth={${safeStroke}}\n  strokeLinecap="round"\n  strokeLinejoin="round"\n>\n${layers.join('\n')}\n</svg>`
@@ -590,21 +807,20 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 			if (inspectorCategory) inspectorCategory.textContent = selectedIcon.category
 			if (inspectorTags) inspectorTags.textContent = selectedIcon.tags
 
-			const previewMarkup = buildSvgMarkup(selectedIcon, false, '40')
+			const previewMarkup = buildSvgMarkup(selectedIcon, false, '40', true, 'insp-hero-')
 			inspectorPreview.innerHTML = previewMarkup
 			const svgEl = inspectorPreview.querySelector('svg')
 			if (svgEl) {
 				svgEl.style.color = '#FAF7F2'
-				if (curStyle === 'twotone') {
-					svgEl.querySelectorAll('path[stroke]:not([stroke="none"])').forEach((p) => {
-						if (p.getAttribute('stroke') === curAccent) {
-							p.setAttribute('stroke', '#C9955B')
-						}
-					})
-					svgEl.querySelectorAll('path[fill]:not([fill="none"])').forEach((p) => {
-						p.setAttribute('fill', '#C9955B')
-					})
-				}
+			}
+
+			if (inspectorSizeStrip) {
+				inspectorSizeStrip.innerHTML = ['16', '20', '24', '32']
+					.map(
+						(sz) =>
+							`<span class="inline-flex flex-col items-center gap-1">${buildSvgMarkup(selectedIcon!, false, sz, true, `insp-${sz}-`)}<span class="font-mono text-[9px] text-white/45">${sz}</span></span>`
+					)
+					.join('')
 			}
 		}
 
@@ -614,7 +830,9 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 			cards.forEach((card) => {
 				const cat = card.dataset.category || ''
 				const matchesRole = !activeRoleCats || activeRoleCats.includes(cat)
-				const matchesCat = activeCat === 'All' || cat === activeCat
+				const matchesCat =
+					activeCat === 'All' ||
+					(activeCat === 'New' ? card.dataset.isNew === 'true' : cat === activeCat)
 				const matchesQuery = !q || (card.dataset.search || '').includes(q)
 				const show = matchesRole && matchesCat && matchesQuery
 				card.style.display = show ? '' : 'none'
@@ -691,10 +909,16 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 
 		document.querySelectorAll<HTMLButtonElement>('[data-icon-style]').forEach((btn) => {
 			btn.addEventListener('click', () => {
-				curStyle = (btn.dataset.iconStyle as 'duotone' | 'twotone' | 'stroke') || 'duotone'
+				curStyle = (btn.dataset.iconStyle as IconStyleMode) || 'duotone'
 				grid.setAttribute('data-style', curStyle)
 				document.querySelectorAll<HTMLButtonElement>('[data-icon-style]').forEach((b) => {
 					b.className = b === btn ? ctrlOn : ctrlOff
+				})
+				const isFixedWeight = curStyle === 'solid' || curStyle === 'solid-duo'
+				strokeGroup?.classList.toggle('opacity-55', isFixedWeight)
+				strokeFixedLabel?.classList.toggle('hidden', !isFixedWeight)
+				document.querySelectorAll<HTMLButtonElement>('[data-icon-stroke]').forEach((b) => {
+					b.classList.toggle('hidden', isFixedWeight)
 				})
 				renderInspector()
 			})
@@ -750,10 +974,27 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 			surfaceToggle.textContent = curSurface === 'light' ? 'Surface: Light' : 'Surface: Dark'
 		})
 
-		const readLayerPaths = (card: HTMLButtonElement, layer: 'outline' | 'accent' | 'duotone') =>
-			Array.from(card.querySelectorAll<SVGPathElement>(`path[data-layer="${layer}"]`))
+		const readDuotonePaths = (card: HTMLButtonElement) =>
+			Array.from(card.querySelectorAll<SVGPathElement>('path[data-layer="duotone"]'))
 				.map((path) => path.getAttribute('d') || '')
 				.filter(Boolean)
+
+		const readOutlineMeta = (card: HTMLButtonElement): OutlineMeta[] =>
+			Array.from(card.querySelectorAll<SVGPathElement>('path[data-layer="outline"]'))
+				.map((path) => ({
+					d: path.getAttribute('d') || '',
+					isBody: path.dataset.bodyOutline === 'true'
+				}))
+				.filter((item) => Boolean(item.d))
+
+		const readAccentMeta = (card: HTMLButtonElement): AccentMeta[] =>
+			Array.from(card.querySelectorAll<SVGPathElement>('path[data-layer="accent"]'))
+				.map((path) => ({
+					d: path.getAttribute('d') || '',
+					pos: (path.dataset.accentPos === 'inner' ? 'inner' : 'outer') as 'inner' | 'outer',
+					isClosed: path.dataset.closed === 'true'
+				}))
+				.filter((item) => Boolean(item.d))
 
 		let activeCard: HTMLButtonElement | null = null
 
@@ -771,9 +1012,9 @@ const categoryCounts = ICON_CATEGORIES.map((cat) => ({
 				name: card.dataset.name || 'icon',
 				category: card.dataset.category || 'Interface',
 				tags: card.dataset.tags || '',
-				outline: readLayerPaths(card, 'outline'),
-				accent: readLayerPaths(card, 'accent'),
-				duotone: readLayerPaths(card, 'duotone')
+				outline: readOutlineMeta(card),
+				accent: readAccentMeta(card),
+				duotone: readDuotonePaths(card)
 			}
 
 			renderInspector()

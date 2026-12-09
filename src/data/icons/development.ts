@@ -126,7 +126,8 @@ export const DEVELOPMENT_ICONS: SvgIconItem[] = [
 		name: 'command',
 		category: 'Development',
 		tags: 'macos shortcut key cmd',
-		outlinePaths: ['M17.5 3.5a2.5 2.5 0 0 0-2.5 2.5v12a2.5 2.5 0 1 0 2.5-2.5h-11A2.5 2.5 0 1 0 9 18V6a2.5 2.5 0 1 0-2.5 2.5h11a2.5 2.5 0 1 0 0-5Z']
+		outlinePaths: ['M17.5 3.5a2.5 2.5 0 0 0-2.5 2.5v12a2.5 2.5 0 1 0 2.5-2.5h-11A2.5 2.5 0 1 0 9 18V6a2.5 2.5 0 1 0-2.5 2.5h11a2.5 2.5 0 1 0 0-5Z'],
+		duotonePaths: ['M9 8.5h6v7H9v-7Z']
 	},
 	{
 		name: 'blocks',

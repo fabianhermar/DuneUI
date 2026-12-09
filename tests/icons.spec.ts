@@ -86,15 +86,24 @@ test.describe('SVG Icons Library (/icons)', () => {
     expect(download.suggestedFilename()).toBe('fingerprint.svg');
     await expect(page.locator('#icons-toast-title')).toContainText('Downloaded fingerprint.svg');
 
-    // Switch styles (Two-Tone, Stroke, Duotone)
+    // Switch styles (Two-Tone, Stroke, Solid, Solid Duo, Duotone)
     await page.getByRole('button', { name: 'Two-Tone', exact: true }).click();
     await expect(page.locator('#icons-grid')).toHaveAttribute('data-style', 'twotone');
 
     await page.getByRole('button', { name: 'Stroke', exact: true }).click();
     await expect(page.locator('#icons-grid')).toHaveAttribute('data-style', 'stroke');
 
+    await page.getByRole('button', { name: 'Solid', exact: true }).click();
+    await expect(page.locator('#icons-grid')).toHaveAttribute('data-style', 'solid');
+    await expect(page.locator('#icons-stroke-fixed')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Solid Duo', exact: true }).click();
+    await expect(page.locator('#icons-grid')).toHaveAttribute('data-style', 'solid-duo');
+    await expect(page.locator('#inspector-size-strip svg')).toHaveCount(4);
+
     await page.getByRole('button', { name: 'Duotone', exact: true }).click();
     await expect(page.locator('#icons-grid')).toHaveAttribute('data-style', 'duotone');
+    await expect(page.locator('#icons-stroke-fixed')).toBeHidden();
 
     // Clear search and test category + audience filtering
     await search.fill('');
@@ -102,6 +111,11 @@ test.describe('SVG Icons Library (/icons)', () => {
     const designRoleCount = await page.locator('[data-icon-card]:visible').count();
     expect(designRoleCount).toBeGreaterThan(100);
     expect(designRoleCount).toBeLessThan(total);
+
+    await page.locator('[data-icon-cat="New"]').click();
+    const newVisible = await page.locator('[data-icon-card]:visible').count();
+    expect(newVisible).toBeGreaterThanOrEqual(1);
+    expect(newVisible).toBeLessThan(total);
 
     await page.locator('[data-icon-cat="Security"]').click();
     const securityVisible = await page.locator('[data-icon-card]:visible').count();

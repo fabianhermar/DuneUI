@@ -130,7 +130,7 @@ export const COMMERCE_ICONS: SvgIconItem[] = [
 		name: 'barcode',
 		category: 'Commerce',
 		tags: 'sku scan inventory upc',
-		outlinePaths: ['M3 6v12', 'M7 6v12', 'M11 6v12', 'M15 6v12', 'M18 6v12', 'M21 6v12'],
+		outlinePaths: ['M3 6v12', 'M11 6v12', 'M18 6v12', 'M21 6v12'],
 		accentPaths: ['M7 6v12', 'M15 6v12']
 	},
 	{
