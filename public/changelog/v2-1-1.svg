@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none">
+  <defs>
+    <radialGradient id="v211-glow1" cx="76%" cy="30%" r="52%">
+      <stop offset="0%" stop-color="#C9955B" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#B5542D" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#151311" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="v211-glow2" cx="22%" cy="84%" r="44%">
+      <stop offset="0%" stop-color="#CEA472" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#151311" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="v211-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#2A2520" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Obsidian Base -->
+  <rect width="1600" height="900" fill="#151311"/>
+  <rect width="1600" height="900" fill="url(#v211-grid)" opacity="0.8"/>
+  <rect width="1600" height="900" fill="url(#v211-glow1)"/>
+  <rect width="1600" height="900" fill="url(#v211-glow2)"/>
+
+  <!-- Architectural Frame -->
+  <rect x="44" y="44" width="1512" height="812" rx="28" fill="none" stroke="#3F3A36" stroke-width="2"/>
+  <line x1="44" y1="128" x2="1556" y2="128" stroke="#2D2824" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <g transform="translate(88, 72)">
+    <rect width="118" height="32" rx="6" fill="#B5542D"/>
+    <text x="59" y="21" text-anchor="middle" fill="#FAF7F2" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" font-weight="800" letter-spacing="1.5">v2.1.1</text>
+    <text x="142" y="21" fill="#A69B8E" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="2.2">PATCH RELEASE // DEC 09, 2026</text>
+  </g>
+  <text x="1512" y="93" text-anchor="end" fill="#CEA472" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="2.2">NEOICONS · 644 GLYPHS · 5 STYLES</text>
+
+  <!-- Left Column: DuneUI Logo + Editorial Hero Title -->
+  <g transform="translate(88, 195)">
+    <g transform="translate(-38, -56) scale(0.38)">
+      <path fill="#cea472" d="M 336.46 221.43 C 333.9 227.05 331.01 232.5 327.8 237.77 C 324.59 243.05 321.09 248.13 317.28 252.99 C 313.48 257.86 309.4 262.48 305.05 266.86 C 300.7 271.25 296.1 275.36 291.27 279.2 L 288.82 281.01 C 256.27 281.38 229.71 281.26 223.86 280.25 C 206.42 277.2 158.12 252.19 194.51 233.96 C 194.51 233.96 200.94 232.83 210.85 231.31 L 215.5 230.61 C 235.89 227.62 266.86 223.75 288.4 224.17 C 314.55 224.68 324.97 220.67 336.46 221.43 Z"/>
+      <path fill="#c18156" d="M 322.38 245.9 C 313.62 258.51 303.23 269.58 291.19 279.11 L 288.75 280.91 C 276.87 290.01 263.95 297.22 249.98 302.55 C 235.3 301.03 218.68 299.17 201.87 297.04 C 157.26 291.58 112.04 284.44 105.48 278.34 C 97.8 271 119.52 250.28 137.92 234.89 C 142.81 230.88 147.23 227.23 151 224.29 C 151.88 223.61 178.34 226.27 207.57 229.65 L 215.52 230.58 C 243.96 233.96 273.02 237.75 282.36 239.63 C 299.16 243.01 303.42 243.3 322.38 245.9 Z"/>
+      <path fill="#93603e" d="M 291.27 279.2 L 288.82 281.01 C 276.95 290.11 264.02 297.32 250.05 302.64 C 239.13 306.82 227.87 309.71 216.28 311.33 C 194.44 314.3 152 310 114.86 290.96 C 74 270 46 226 40.21 178.85 C 50.65 179.39 89.34 193.73 89.34 193.73 C 89.34 193.73 135 201 160.64 211.96 C 181.04 220.82 192.29 222.31 207.57 229.65 C 228 240 264 261 291.27 279.2 Z"/>
+      <path fill="#574f47" d="M 216.38 311.33 C 182 316 125 306 87.2 270.01 C 50 235 38.67 190 38.67 157.51 C 53.34 159.39 78 165 95.97 181.59 C 115 199 127.74 223.24 137.94 234.89 C 156 255 184 282 216.38 311.33 Z"/>
+      <circle fill="#da9762" cx="153.5" cy="103.5" r="41"/>
+    </g>
+    <text x="118" y="42" fill="#FAF7F2" font-family="'Urbanist', system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5">DuneUI 2.1.1</text>
+
+    <text x="0" y="165" fill="#FAF7F2" font-family="'Urbanist', system-ui, sans-serif" font-size="78" font-weight="800" letter-spacing="-2.5">25 New</text>
+    <text x="0" y="254" fill="#CEA472" font-family="'Instrument Serif', Georgia, serif" font-size="88" font-style="italic">Sculpted Icons</text>
+
+    <text x="0" y="328" fill="#B8AEA2" font-family="'Albert Sans', system-ui, sans-serif" font-size="23" font-weight="500">Five creator profiles, dynamic "New" release filter,</text>
+    <text x="0" y="362" fill="#B8AEA2" font-family="'Albert Sans', system-ui, sans-serif" font-size="23" font-weight="500">and true SVG mask cutouts for Solid &amp; Solid Duo.</text>
+
+    <!-- Feature Chips -->
+    <g transform="translate(0, 425)">
+      <rect width="166" height="44" rx="22" fill="#B5542D"/>
+      <text x="83" y="27" text-anchor="middle" fill="#FAF7F2" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700">644 GLYPHS</text>
+
+      <rect x="182" width="166" height="44" rx="22" fill="#201D19" stroke="#3F3A36" stroke-width="1.5"/>
+      <text x="265" y="27" text-anchor="middle" fill="#CEA472" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="600">5 STYLES</text>
+
+      <rect x="364" width="174" height="44" rx="22" fill="#201D19" stroke="#3F3A36" stroke-width="1.5"/>
+      <text x="451" y="27" text-anchor="middle" fill="#FAF7F2" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="600">NEW FILTER</text>
+    </g>
+  </g>
+
+  <!-- Right Column: 2x2 Bento Showcase of New Icons -->
+  <g transform="translate(800, 175)">
+    <!-- Tile 1: Camera Lens (Photographers) -->
+    <rect x="0" y="0" width="320" height="270" rx="24" fill="#201D19" stroke="#3F3A36" stroke-width="2"/>
+    <text x="28" y="38" fill="#A69B8E" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.5">01 // PHOTOGRAPHERS</text>
+    <g transform="translate(112, 76) scale(4)" stroke="#FAF7F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17Z" fill="#CEA472" fill-opacity="0.16"/>
+      <path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22"/>
+      <path d="M12 6.8a5.2 5.2 0 0 1 0 10.4M12 17.2a5.2 5.2 0 0 1 0-10.4M9.8 10.4a2.8 2.8 0 0 1 2.8-1.6" stroke="#CEA472"/>
+    </g>
+    <text x="160" y="228" text-anchor="middle" fill="#FAF7F2" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700">camera-lens</text>
+
+    <!-- Tile 2: Serverless Fn (Developers) -->
+    <rect x="344" y="0" width="320" height="270" rx="24" fill="#201D19" stroke="#3F3A36" stroke-width="2"/>
+    <text x="372" y="38" fill="#A69B8E" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.5">02 // DEVELOPERS</text>
+    <g transform="translate(456, 76) scale(4)" stroke="#FAF7F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="#B5542D" fill-opacity="0.2"/>
+      <path d="M8.5 8h2l4.5 8.5h1.5M11.6 12.2 8.5 16.5" stroke="#CEA472"/>
+    </g>
+    <text x="504" y="228" text-anchor="middle" fill="#FAF7F2" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700">serverless-fn</text>
+
+    <!-- Tile 3: Prism Spectrum (Designers) -->
+    <rect x="0" y="294" width="320" height="270" rx="24" fill="#201D19" stroke="#3F3A36" stroke-width="2"/>
+    <text x="28" y="332" fill="#A69B8E" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.5">03 // DESIGNERS</text>
+    <g transform="translate(112, 370) scale(4)" stroke="#FAF7F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 4.5 4.2 18.2A1.2 1.2 0 0 0 5.3 20h11.4a1.2 1.2 0 0 0 1.1-1.8L11 4.5Z" fill="#CEA472" fill-opacity="0.18"/>
+      <path d="M2 13.5 6.8 12"/>
+      <path d="M15.4 12.2 21.5 9.5M16.2 14 22 14M17 15.8 21.5 18.5" stroke="#CEA472"/>
+    </g>
+    <text x="160" y="522" text-anchor="middle" fill="#FAF7F2" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700">prism-spectrum</text>
+
+    <!-- Tile 4: EV Charger (General Public) -->
+    <rect x="344" y="294" width="320" height="270" rx="24" fill="#201D19" stroke="#3F3A36" stroke-width="2"/>
+    <text x="372" y="332" fill="#A69B8E" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.5">04 // GENERAL PUBLIC</text>
+    <g transform="translate(456, 370) scale(4)" stroke="#FAF7F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 4.5h8a2 2 0 0 1 2 2V20H3V6.5a2 2 0 0 1 2-2Z" fill="#CEA472" fill-opacity="0.18"/>
+      <path d="M2 20h14M15 9h2a2 2 0 0 1 2 2v4.5a2 2 0 0 0 2 2V9.5l-1.5-1.5"/>
+      <path d="M9.5 8.5 7 12.5h2.5L8.5 16l3-4.2H9l.5-3.3Z" stroke="#CEA472"/>
+    </g>
+    <text x="504" y="522" text-anchor="middle" fill="#FAF7F2" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700">ev-charger</text>
+  </g>
+</svg>
