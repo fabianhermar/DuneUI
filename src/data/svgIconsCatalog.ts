@@ -21,6 +21,8 @@ import { GENERAL_EXPANDED_ICONS } from './icons/generalExpanded'
 import { EVERYDAY_PLUS_ICONS } from './icons/everydayPlus'
 import { PRO_SUITE_PLUS_ICONS } from './icons/proSuitePlus'
 import { UNIVERSAL_PACK_ICONS } from './icons/universalPack'
+import { AI_CANVAS_SUITE_ICONS } from './icons/aiCanvasSuite'
+import { HUGE_INSPIRED_SUITE_ICONS } from './icons/hugeInspiredSuite'
 
 export type { IconCategory, SvgIconItem }
 
@@ -42,6 +44,15 @@ export const ICON_CATEGORIES: IconCategory[] = [
 	'Lifestyle',
 	'Shapes'
 ]
+
+/**
+ * Names of icons belonging to the latest release batch shown under the "New" filter.
+ * When a new batch of icons is added, replace this source with the new batch so previous
+ * icons leave "New" while remaining anchored to their primary category.
+ */
+export const NEW_ICON_NAMES: ReadonlySet<string> = new Set(
+	HUGE_INSPIRED_SUITE_ICONS.map((icon) => icon.name)
+)
 
 export const SVG_ICONS_CATALOG: SvgIconItem[] = [
 	...INTERFACE_ICONS,
@@ -65,5 +76,7 @@ export const SVG_ICONS_CATALOG: SvgIconItem[] = [
 	...GENERAL_EXPANDED_ICONS,
 	...EVERYDAY_PLUS_ICONS,
 	...PRO_SUITE_PLUS_ICONS,
-	...UNIVERSAL_PACK_ICONS
+	...UNIVERSAL_PACK_ICONS,
+	...AI_CANVAS_SUITE_ICONS,
+	...HUGE_INSPIRED_SUITE_ICONS
 ]
