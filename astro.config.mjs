@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 
-import partytown from '@astrojs/partytown'
 
 import react from "@astrojs/react";
 
@@ -16,7 +15,7 @@ import vercel from '@astrojs/vercel'
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://duneui.com',
-	integrations: [react(), partytown(), mdx(), sitemap()],
+	integrations: [react(), mdx(), sitemap()],
 	adapter: vercel(),
 	output: 'static',
 	vite: {

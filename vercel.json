@@ -35,5 +35,15 @@
 				}
 			]
 		}
+	],
+	"rewrites": [
+		{
+			"source": "/u/s.js",
+			"destination": "https://umbral.boxode.org/beacon.js"
+		},
+		{
+			"source": "/api/beacon",
+			"destination": "https://umbral.boxode.org/api/beacon"
+		}
 	]
 }
