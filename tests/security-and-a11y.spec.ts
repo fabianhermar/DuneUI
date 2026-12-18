@@ -20,6 +20,13 @@ test.describe('Runtime Security & Accessibility Checks', () => {
       });
       page.on('pageerror', (err) => pageErrors.push(err.message));
 
+      // The analytics script and its endpoint are proxied by Vercel rewrites in
+      // production; `astro preview` does not apply them, so stub both locally.
+      await page.route('**/u/s.js', (route) =>
+        route.fulfill({ status: 200, contentType: 'application/javascript', body: '' })
+      );
+      await page.route('**/api/beacon', (route) => route.fulfill({ status: 204 }));
+
       await page.goto(route);
 
       // HTML lang attribute & semantic landmarks
