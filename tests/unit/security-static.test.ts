@@ -39,6 +39,24 @@ describe('Static security baseline', () => {
 			String(headerMap.get('strict-transport-security') || '').includes('max-age='),
 			'Strict-Transport-Security header is required'
 		)
+		const csp = String(headerMap.get('content-security-policy') || '')
+		assert.ok(csp.includes("default-src 'self'"), 'Content-Security-Policy header is required')
+		assert.ok(csp.includes("object-src 'none'"), 'CSP must block plugins via object-src')
+		assert.ok(csp.includes("frame-ancestors 'self'"), 'CSP must restrict frame-ancestors')
+		assert.ok(
+			headerMap.get('cross-origin-opener-policy'),
+			'Cross-Origin-Opener-Policy header is required'
+		)
+	})
+
+	it('publishes a valid security.txt (RFC 9116)', () => {
+		const file = path.join(ROOT, 'public/.well-known/security.txt')
+		assert.ok(fs.existsSync(file), 'public/.well-known/security.txt must exist')
+		const body = fs.readFileSync(file, 'utf8')
+		assert.match(body, /^Contact:\s+\S+/m)
+		const expires = body.match(/^Expires:\s+(\S+)/m)
+		assert.ok(expires, 'Expires field is required')
+		assert.ok(new Date(expires[1]).getTime() > Date.now(), 'security.txt has expired')
 	})
 
 	it('sandboxes ComponentPreview iframes without popups or top-level navigation', () => {

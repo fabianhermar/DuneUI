@@ -1,0 +1,5 @@
+Contact: https://github.com/fabianhermar/DuneUI/security/advisories/new
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://duneui.com/.well-known/security.txt
+Policy: https://github.com/fabianhermar/DuneUI/security/policy
