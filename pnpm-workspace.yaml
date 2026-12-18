@@ -12,11 +12,11 @@ minimumReleaseAgeExclude:
   - "@astrojs/sitemap@3.7.7"
   - "@astrojs/vercel@12.0.0"
   - "@astrojs/vite-plugin-astro@0.1.4"
-  - "@playwright/test@1.65.2"
+  - "@playwright/test@1.65.2 || 1.66.1"
   - astro@7.4.14
   - globals@17.15.0
-  - playwright-core@1.65.2
-  - playwright@1.65.2
+  - playwright-core@1.65.2 || 1.66.1
+  - playwright@1.65.2 || 1.66.1
   - tailwind-merge@3.7.3
 overrides:
   "tar@<8.0.0": ">=8.0.0"
