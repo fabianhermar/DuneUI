@@ -208,7 +208,7 @@ DuneUI organizes **60 component categories** (`10` distinct specs each) across t
 
 ## 🧰 Architecture & Tech Stack
 
-- **Framework:** [Astro](https://astro.build/) (`output: 'static'` deployed with `@astrojs/vercel`)
+- **Framework:** [Astro](https://astro.build/) (`output: 'static'` deployed on [Cloudflare Workers](https://workers.cloudflare.com/) with Static Assets)
 - **Interactive Islands:** [React 19](https://react.dev/) (`@astrojs/react`) + [Lucide React](https://lucide.dev/)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`, `@tailwindcss/typography`, `tailwindcss-animate`)
 - **Content & Feeds:** MDX (`@astrojs/mdx`), RSS (`@astrojs/rss`), Sitemap (`@astrojs/sitemap`), Partytown (`@astrojs/partytown`)

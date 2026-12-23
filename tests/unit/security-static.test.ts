@@ -18,35 +18,84 @@ function collectSourceFiles(dir: string, acc: string[] = []): string[] {
 	return acc
 }
 
+function parseCloudflareHeaders(content: string): Map<string, Map<string, string>> {
+	const rules = new Map<string, Map<string, string>>()
+	let currentPath: string | null = null
+
+	for (const rawLine of content.split(/\r?\n/)) {
+		const trimmed = rawLine.trim()
+		if (!trimmed || trimmed.startsWith('#')) continue
+
+		if (!/^\s/.test(rawLine)) {
+			currentPath = trimmed
+			if (!rules.has(currentPath)) {
+				rules.set(currentPath, new Map())
+			}
+		} else if (currentPath) {
+			const colonIdx = trimmed.indexOf(':')
+			if (colonIdx !== -1) {
+				const key = trimmed.slice(0, colonIdx).trim().toLowerCase()
+				const value = trimmed.slice(colonIdx + 1).trim()
+				rules.get(currentPath)!.set(key, value)
+			}
+		}
+	}
+
+	return rules
+}
+
 describe('Static security baseline', () => {
-	it('configures production HTTP security headers in vercel.json', () => {
-		const vercelPath = path.join(ROOT, 'vercel.json')
-		assert.ok(fs.existsSync(vercelPath), 'vercel.json must exist for production security headers')
+	it('configures production HTTP security headers in Cloudflare public/_headers', () => {
+		const headersPath = path.join(ROOT, 'public/_headers')
+		assert.ok(fs.existsSync(headersPath), 'public/_headers must exist for Cloudflare security headers')
 
-		const config = JSON.parse(fs.readFileSync(vercelPath, 'utf8'))
-		const allHeaders = (config.headers || []).flatMap(
-			(rule: { headers: Array<{ key: string; value: string }> }) => rule.headers
-		)
-		const headerMap = new Map(
-			allHeaders.map((h: { key: string; value: string }) => [h.key.toLowerCase(), h.value])
-		)
+		const rules = parseCloudflareHeaders(fs.readFileSync(headersPath, 'utf8'))
+		const globalHeaders = rules.get('/*')
+		assert.ok(globalHeaders, 'public/_headers must define a global /* rule')
 
-		assert.equal(headerMap.get('x-content-type-options'), 'nosniff')
-		assert.ok(headerMap.get('x-frame-options'), 'X-Frame-Options header is required')
-		assert.ok(headerMap.get('referrer-policy'), 'Referrer-Policy header is required')
-		assert.ok(headerMap.get('permissions-policy'), 'Permissions-Policy header is required')
+		assert.equal(globalHeaders.get('x-content-type-options'), 'nosniff')
+		assert.ok(globalHeaders.get('x-frame-options'), 'X-Frame-Options header is required')
+		assert.ok(globalHeaders.get('referrer-policy'), 'Referrer-Policy header is required')
+		assert.ok(globalHeaders.get('permissions-policy'), 'Permissions-Policy header is required')
 		assert.ok(
-			String(headerMap.get('strict-transport-security') || '').includes('max-age='),
+			String(globalHeaders.get('strict-transport-security') || '').includes('max-age='),
 			'Strict-Transport-Security header is required'
 		)
-		const csp = String(headerMap.get('content-security-policy') || '')
+		const csp = String(globalHeaders.get('content-security-policy') || '')
 		assert.ok(csp.includes("default-src 'self'"), 'Content-Security-Policy header is required')
 		assert.ok(csp.includes("object-src 'none'"), 'CSP must block plugins via object-src')
 		assert.ok(csp.includes("frame-ancestors 'self'"), 'CSP must restrict frame-ancestors')
 		assert.ok(
-			headerMap.get('cross-origin-opener-policy'),
+			globalHeaders.get('cross-origin-opener-policy'),
 			'Cross-Origin-Opener-Policy header is required'
 		)
+
+		const securityTxtHeaders = rules.get('/.well-known/security.txt')
+		assert.equal(
+			securityTxtHeaders?.get('content-type'),
+			'text/plain; charset=utf-8',
+			'/.well-known/security.txt must specify text/plain; charset=utf-8'
+		)
+	})
+
+	it('configures Cloudflare Workers deployment, redirects, and removes vercel.json', () => {
+		assert.ok(!fs.existsSync(path.join(ROOT, 'vercel.json')), 'vercel.json should be removed')
+
+		const redirectsPath = path.join(ROOT, 'public/_redirects')
+		assert.ok(fs.existsSync(redirectsPath), 'public/_redirects must exist')
+		const redirectsBody = fs.readFileSync(redirectsPath, 'utf8')
+		assert.match(redirectsBody, /^\/security\.txt\s+\/\.well-known\/security\.txt\s+301$/m)
+
+		const wranglerPath = path.join(ROOT, 'wrangler.jsonc')
+		assert.ok(fs.existsSync(wranglerPath), 'wrangler.jsonc must exist')
+		const wranglerConfig = JSON.parse(fs.readFileSync(wranglerPath, 'utf8'))
+		assert.equal(wranglerConfig.assets?.directory, './dist')
+		assert.equal(wranglerConfig.assets?.not_found_handling, '404-page')
+		assert.equal(wranglerConfig.observability?.enabled, true)
+		assert.equal(wranglerConfig.observability?.traces?.enabled, true)
+		assert.ok(Array.isArray(wranglerConfig.assets?.run_worker_first))
+		assert.ok(wranglerConfig.assets.run_worker_first.includes('/u/s.js'))
+		assert.ok(wranglerConfig.assets.run_worker_first.includes('/api/beacon'))
 	})
 
 	it('publishes a valid security.txt (RFC 9116)', () => {

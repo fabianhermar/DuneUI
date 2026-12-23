@@ -9,7 +9,8 @@ export default [
 		ignores: [
 			'dist/**',
 			'.astro/**',
-			'.vercel/**',
+			'.wrangler/**',
+			'worker-configuration.d.ts',
 			'node_modules/**',
 			'playwright-report/**',
 			'test-results/**',

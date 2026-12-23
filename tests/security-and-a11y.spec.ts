@@ -20,8 +20,8 @@ test.describe('Runtime Security & Accessibility Checks', () => {
       });
       page.on('pageerror', (err) => pageErrors.push(err.message));
 
-      // The analytics script and its endpoint are proxied by Vercel rewrites in
-      // production; `astro preview` does not apply them, so stub both locally.
+      // The analytics script and its endpoint are proxied by the Cloudflare Worker
+      // in production; `astro preview` does not run the Worker, so stub both locally.
       await page.route('**/u/s.js', (route) =>
         route.fulfill({ status: 200, contentType: 'application/javascript', body: '' })
       );
